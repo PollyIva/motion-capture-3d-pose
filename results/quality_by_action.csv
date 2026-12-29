@@ -1,0 +1,21 @@
+model,action,mpjpe_mm,sequences
+VideoPose3D (Temporal CNN),directions,76.90757736072462,2
+VideoPose3D (Temporal CNN),discussion,94.45199167542182,2
+VideoPose3D (Temporal CNN),eating,95.90782750015379,2
+VideoPose3D (Temporal CNN),greeting,111.72671275212014,2
+VideoPose3D (Temporal CNN),phoning,87.39654836111214,2
+VideoPose3D (Temporal CNN),posing,97.55224209973503,2
+VideoPose3D (Temporal CNN),purchases,163.195675825981,2
+VideoPose3D (Temporal CNN),sitting,94.93518522482333,2
+VideoPose3D (Temporal CNN),sittingdown,107.88580612934551,2
+VideoPose3D (Temporal CNN),smoking,87.72519395225021,2
+PoseFormerV2 (Transformer),directions,102.05424704877814,2
+PoseFormerV2 (Transformer),discussion,116.46619126035012,2
+PoseFormerV2 (Transformer),eating,75.41231200517292,2
+PoseFormerV2 (Transformer),greeting,122.16096283661088,2
+PoseFormerV2 (Transformer),phoning,77.35886145388488,2
+PoseFormerV2 (Transformer),posing,109.67918672572102,2
+PoseFormerV2 (Transformer),purchases,150.53297084672093,2
+PoseFormerV2 (Transformer),sitting,70.46441979116406,2
+PoseFormerV2 (Transformer),sittingdown,78.66904041716062,2
+PoseFormerV2 (Transformer),smoking,81.42517316188415,2

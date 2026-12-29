@@ -1,0 +1,3 @@
+model,mpjpe_mm,p_mpjpe_mm,mpjpe_std_mm,sequences,frames
+VideoPose3D (Temporal CNN),101.76847608816675,67.2941861257834,22.8195536551724,20,8234
+PoseFormerV2 (Transformer),98.42233655474479,60.2575238167877,25.342271143163863,20,8234

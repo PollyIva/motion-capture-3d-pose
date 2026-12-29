@@ -1,0 +1,124 @@
+{
+  "device": "cuda",
+  "quality": [
+    {
+      "model": "VideoPose3D (Temporal CNN)",
+      "mpjpe_mm": 101.76847608816675,
+      "p_mpjpe_mm": 67.2941861257834,
+      "mpjpe_std_mm": 22.8195536551724,
+      "sequences": 20,
+      "frames": 8234
+    },
+    {
+      "model": "PoseFormerV2 (Transformer)",
+      "mpjpe_mm": 98.42233655474479,
+      "p_mpjpe_mm": 60.2575238167877,
+      "mpjpe_std_mm": 25.342271143163863,
+      "sequences": 20,
+      "frames": 8234
+    }
+  ],
+  "speed": [
+    {
+      "model": "VideoPose3D (Temporal CNN)",
+      "device": "cuda",
+      "window_frames": 243,
+      "forward_ms_per_window": 8.552454999880865,
+      "forward_fps_windows": 116.92549098638109,
+      "end_to_end_ms_per_sequence": 1741.4956699940376,
+      "end_to_end_ms_per_frame": 7.166648847712089,
+      "end_to_end_fps": 139.53523065654934,
+      "batch": 1,
+      "test_time_augmentation": true
+    },
+    {
+      "model": "PoseFormerV2 (Transformer)",
+      "device": "cuda",
+      "window_frames": 243,
+      "forward_ms_per_window": 15.910370001802221,
+      "forward_fps_windows": 62.85208954202364,
+      "end_to_end_ms_per_sequence": 1332.0545900030993,
+      "end_to_end_ms_per_frame": 5.481706131699997,
+      "end_to_end_fps": 182.42495602183587,
+      "batch": 1,
+      "test_time_augmentation": true
+    }
+  ],
+  "noise_levels_px": [
+    0,
+    5,
+    10,
+    20,
+    40
+  ],
+  "missing_joint_rate": 0.1,
+  "dataset": {
+    "camera": {
+      "width": 1000,
+      "height": 1000,
+      "focal_length": 1200,
+      "camera_distance": 3.2,
+      "principal_point": [
+        500.0,
+        500.0
+      ]
+    },
+    "stride": 5,
+    "subjects": [
+      "S11",
+      "S9"
+    ],
+    "joint_layout_3d": "H36M-17",
+    "joint_layout_2d_videopose3d": "COCO-17",
+    "joint_layout_2d_poseformerv2": "H36M-17",
+    "units_3d": "meters, root-relative, camera frame (X right, Y down, Z into scene)"
+  },
+  "config": {
+    "models": {
+      "videopose3d": {
+        "receptive_field": 243,
+        "channels": 1024,
+        "dropout": 0.25,
+        "filter_widths": [
+          3,
+          3,
+          3,
+          3,
+          3
+        ],
+        "test_time_augmentation": true
+      },
+      "poseformerv2": {
+        "frames": 243,
+        "frame_kept": 27,
+        "coeff_kept": 27,
+        "depth": 4,
+        "embed_dim_ratio": 32,
+        "test_time_augmentation": true
+      }
+    },
+    "evaluation": {
+      "noise_std_px": [
+        0,
+        5,
+        10,
+        20,
+        40
+      ],
+      "missing_joint_rate": 0.1,
+      "noise_repeats": 2,
+      "max_sequences": 20,
+      "robustness_sequences": 4,
+      "speed_warmup": 5,
+      "speed_runs": 20,
+      "device": "cuda"
+    }
+  },
+  "notes": [
+    "2D inputs are oracle projections of reconstructed 3D joints, not real detector outputs.",
+    "MPJPE is computed in a shared virtual-camera coordinate system; compare models relatively, not against published H36M numbers.",
+    "Speed reports a single raw forward pass and the full predict() path including sliding windows and flip TTA.",
+    "Robustness includes an explicit no-corruption baseline (noise=-1/no dropout row) and noise sweep rows where the configured random joint dropout is applied at every sigma, including sigma=0 px.",
+    "Robustness is evaluated on a fixed subset of sequences; the clean baseline there can differ from overall MPJPE on the full evaluation set."
+  ]
+}

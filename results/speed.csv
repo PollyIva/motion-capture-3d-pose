@@ -1,0 +1,3 @@
+model,device,window_frames,forward_ms_per_window,forward_fps_windows,end_to_end_ms_per_sequence,end_to_end_ms_per_frame,end_to_end_fps,batch,test_time_augmentation
+VideoPose3D (Temporal CNN),cuda,243,8.552454999880865,116.92549098638109,1741.4956699940376,7.166648847712089,139.53523065654934,1,True
+PoseFormerV2 (Transformer),cuda,243,15.910370001802221,62.85208954202364,1332.0545900030993,5.481706131699997,182.42495602183587,1,True

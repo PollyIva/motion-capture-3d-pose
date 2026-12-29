@@ -1,0 +1,12 @@
+torch>=2.5
+torchvision>=0.20
+numpy>=1.26
+pandas>=2.0
+matplotlib>=3.7
+opencv-python>=4.9
+pillow>=10.0
+ultralytics>=8.0
+ipykernel>=6.0
+
+# Vendored locally in third_party/ (pip was unavailable in this environment):
+# torch_dct, einops.rearrange, timm DropPath
